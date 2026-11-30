@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignNote — Авторський IT-блог про графічний дизайн</title>
+  <style>
+    :root {
+      --bg: #f8f7fc;
+      --surface: #ffffff;
+      --text: #141026;
+      --muted: #524b6b;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --accent: #9333ea;
+      --border: #e5e0f5;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(91, 33, 182, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #2e1065 0%, #5b21b6 50%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 48px 20px 56px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav a {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+
+    .top-nav a:hover {
+      background: rgba(255, 255, 255, 0.28);
+      text-decoration: none;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: -28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+    }
+
+    @media (max-width: 880px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Post Cards */
+    .post-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: #ede9fe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .post-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .post-card p {
+      margin-bottom: 14px;
+      color: #1e1b2e;
+    }
+
+    .post-card ul, .post-card ol {
+      margin: 0 0 16px 22px;
+      color: #1e1b2e;
+    }
+
+    .post-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Special Blocks inside Posts */
+    .conclusion-box {
+      background: #f5f3ff;
+      border-left: 4px solid #7c3aed;
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .conclusion-box strong {
+      color: #5b21b6;
+    }
+
+    .code-snippet {
+      background: #141026;
+      color: #e9d5ff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .palette-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .color-chip {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(46, 16, 101, 0.15);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 600px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-col {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .compare-col h4 {
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 16px 0 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .media-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Sidebar */
+    .sidebar-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .sidebar-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4c1d95, #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .roadmap-list {
+      list-style: none;
+    }
+
+    .roadmap-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .roadmap-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .roadmap-done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Comments Section */
+    .comments-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .comments-section h3 {
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .comment-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-item {
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎨 DesignNote</h1>
+    <p>Авторський IT-блог про графічний дизайн, роботу в Canva та Figma, візуальні тренди та корисні цифрові інструменти для початківців.</p>
+    <nav class="top-nav">
+      <a href="#posts">Усі дописи</a>
+      <a href="#about">Про автора</a>
+      <a href="#roadmap">План розвитку (Roadmap)</a>
+      <a href="#feedback">Обговорення</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Posts & Comments -->
+    <div>
+      <!-- Category Navigation -->
+      <div class="filter-bar" id="posts">
+        <button class="filter-btn active" data-filter="all">Усі (7)</button>
+        <button class="filter-btn" data-filter="reflection">Рефлексія</button>
+        <button class="filter-btn" data-filter="tutorial">Інструкція</button>
+        <button class="filter-btn" data-filter="diary">Щоденник</button>
+        <button class="filter-btn" data-filter="announcement">Оголошення</button>
+        <button class="filter-btn" data-filter="support">Інфопідтримка</button>
+        <button class="filter-btn" data-filter="review">Відгуки</button>
+        <button class="filter-btn" data-filter="list">Список</button>
+      </div>
+
+      <!-- 1. РЕФЛЕКСІЯ -->
+      <article class="post-card" data-category="reflection">
+        <div class="post-meta">
+          <span class="badge">Рефлексія</span>
+          <span>14 листопада 2026</span>
+        </div>
+        <h2>Мій перехід із Canva у Figma: чому спочатку страшно, а потім не зупинити</h2>
+        <p>Коли я тільки починала робити презентації та обкладинки для шкільних проєктів, Canva здавалася ідеальною. Там усе під рукою: готові шаблони, наліпки, шрифти. Але одного дня я вирішила відкрити Figma — професійний інструмент для веб- та графічного дизайну.</p>
+        <p>Перші 20 хвилин хотілося закрити вкладку: порожнє сіре полотно, безліч панелей праворуч і жодного готового шаблону. Проте коли я розібралася з фреймами (Frames) та шарами, прийшло усвідомлення: у Figma ти не обмежений чужими заготовками, а створюєш кожен піксель сам.</p>
+        <div class="conclusion-box">
+          <strong>Висновок дослідження:</strong> Canva чудово підходить для швидких задач «на вчора», але вивчення Figma дає справжнє розуміння композиції, сіток та принципів побудови сучасних IT-інтерфейсів.
+        </div>
+      </article>
+
+      <!-- 2. ІНСТРУКЦІЯ -->
+      <article class="post-card" data-category="tutorial">
+        <div class="post-meta">
+          <span class="badge">Інструкція</span>
+          <span>18 листопада 2026</span>
+        </div>
+        <h2>Як за 10 хвилин створити гармонійну палітру та обкладинку в Figma</h2>
+        <p>Початківці часто припускаються однієї помилки — використовують занадто багато яскравих кольорів одночасно. Ось покроковий гайд, як зробити охайний банер за правилом <strong>60-30-10</strong>:</p>
+        <ol>
+          <li>Створіть фрейм розміром <strong>1200×630 px</strong> (натисніть клавішу <code>F</code>).</li>
+          <li>Задайте фону спокійний світлий відтінок (60% площі), наприклад <code>#F8F7FC</code>.</li>
+          <li>Додайте основний заголовок великим жирним шрифтом <em>Inter</em> або <em>Montserrat</em> темно-фіолетового кольору (30% площі).</li>
+          <li>Виділіть головну кнопку або акцентний елемент насиченим фіолетовим кольором (10% площі).</li>
+        </ol>
+        <div class="palette-row">
+          <div class="color-chip" style="background:#141026;">#141026 (Текст)</div>
+          <div class="color-chip" style="background:#5b21b6;">#5B21B6 (Основний)</div>
+          <div class="color-chip" style="background:#8b5cf6;">#8B5CF6 (Акцент)</div>
+        </div>
+        <div class="code-snippet">
+          /* Приклад перенесення палітри з Figma у CSS */<br>
+          background-color: #7C3AED;<br>
+          border-radius: 12px;
+        </div>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/FTFaQWZBqQ8" title="Figma tutorial for beginners" allowfullscreen></iframe>
+        </div>
+        <p class="media-caption">Відеоматеріал: базовий огляд інтерфейсу Figma (Джерело: офіційний YouTube-канал Figma).</p>
+      </article>
+
+      <!-- 3. ЩОДЕННИК -->
+      <article class="post-card" data-category="diary">
+        <div class="post-meta">
+          <span class="badge">Щоденник</span>
+          <span>21 листопада 2026</span>
+        </div>
+        <h2>Як я створювала дизайн та структуру блогу DesignNote: хронологія роботи</h2>
+        <p>Робота над цим проєктом з інформатики проходила у кілька етапів:</p>
+        <ul>
+          <li><strong>День 1 (Ідея та прототип):</strong> Намалювала на аркуші схему майбутньої сторінки. Вирішила, що головне — зручна навігація за рубриками та відсутність зайвого візуального шуму.</li>
+          <li><strong>День 2 (Підбір стилю):</strong> У Figma підібрала поєднання глибокого темно-фіолетового та яскравого аметистового градієнта для шапки сайту, щоб блог виглядав стильно та сучасно.</li>
+          <li><strong>День 3 (Верстка та код):</strong> Реалізувала структуру за допомогою HTML5 та CSS Grid, додала адаптивність для смартфонів і написала скрипт на JavaScript для фільтрації дописів та коментарів.</li>
+          <li><strong>День 4 (Тестування та публікація):</strong> Перевірила роботу всіх кнопок на ПК і телефоні та завантажила проєкт на GitHub Pages.</li>
+        </ul>
+        <div class="conclusion-box">
+          <strong>Підсумок етапу:</strong> Попереднє проєктування макета економить до 40% часу під час написання HTML/CSS-коду, оскільки ти заздалегідь знаєш усі відступи, розміри шрифтів та кольори.
+        </div>
+      </article>
+
+      <!-- 4. ОГОЛОШЕННЯ -->
+      <article class="post-card" data-category="announcement">
+        <div class="post-meta">
+          <span class="badge">Оголошення</span>
+          <span>24 листопада 2026</span>
+        </div>
+        <h2>Шкільний конкурс цифрової графіки та вебдизайну «Digital Art 2026»</h2>
+        <p>Усім, хто цікавиться дизайном, ілюстрацією або створенням сайтів! Наступного місяця стартує відкритий учнівський конкурс комп'ютерної графіки.</p>
+        <ul>
+          <li><strong>Номінації:</strong> «Сучасний постер у Canva/Figma», «Дизайн мобільного застосунку», «2D-ілюстрація».</li>
+          <li><strong>Хто може взяти участь:</strong> учні 8–11 класів (індивідуально або в команді до 2 осіб).</li>
+          <li><strong>Дедлайн подачі робіт:</strong> 15 грудня 2026 року.</li>
+        </ul>
+        <p>Це чудова нагода поповнити своє перше портфоліо та отримати фідбек від викладачів інформатики та запрошених дизайнерів. Готуйте свої макети заздалегідь!</p>
+      </article>
+
+      <!-- 5. ІНФОРМАЦІЙНА ПІДТРИМКА -->
+      <article class="post-card" data-category="support">
+        <div class="post-meta">
+          <span class="badge">Інформаційна підтримка</span>
+          <span>26 листопада 2026</span>
+        </div>
+        <h2>Мій мініпроєкт: безкоштовний набір шаблонів «Study Aesthetic» для однокласників</h2>
+        <p>Я помітила, що багато часу перед уроками йде на оформлення титульних сторінок та слайдів для доповідей. Тому я створила власний цифровий продукт — набір із 10 мінімалістичних шаблонів презентацій у Canva та Figma спеціально для шкільних предметів (інформатика, біологія, історія).</p>
+        <p>У наборі вже налаштовані читабельні шрифти з підтримкою кирилиці, акуратні схеми для порівнянь та інфографіка. Головна мета ініціативи — допомогти учням робити презентації без перевантаженого тексту на слайдах.</p>
+        <div class="conclusion-box">
+          <strong>Результат тестування в класі:</strong> Однокласники, які використали шаблони для захисту проєктів, скоротили час підготовки слайдів у середньому вдвічі.
+        </div>
+      </article>
+
+      <!-- 6. ВІДГУКИ (Порівняння різних думок: за і проти) -->
+      <article class="post-card" data-category="review">
+        <div class="post-meta">
+          <span class="badge">Відгуки</span>
+          <span>28 листопада 2026</span>
+        </div>
+        <h2>Canva проти Figma: чесне порівняння двох головних інструментів дизайнера</h2>
+        <p>У спільноті початківців постійно точаться суперечки: що краще вивчати першим? Я протестувала обидва сервіси на реальних навчальних задачах і порівняла аргументи «за» та «проти».</p>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h4>Canva: плюси та мінуси</h4>
+            <ul>
+              <li><strong>За:</strong> Тисячі готових шаблонів, вбудовані фото та шрифти, низький поріг входу (можна освоїти за 15 хвилин).</li>
+              <li><strong>Проти:</strong> Обмежений контроль над деталями, платна підписка Pro для багатьох елементів, не підходить для розробки інтерфейсів сайтів.</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <h4>Figma: плюси та мінуси</h4>
+            <ul>
+              <li><strong>За:</strong> Повна свобода творчості, безкоштовний тариф із величезним функціоналом, зручна командна робота в реальному часі, стандарт у світі IT.</li>
+              <li><strong>Проти:</strong> Немає вбудованої бази шаблонів, потрібен час на вивчення інструментів (Auto Layout, компоненти).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="conclusion-box">
+          <strong>Висновок порівняння:</strong> Canva виграє у швидкості створення соцмереж та презентацій, тоді як Figma — беззаперечний лідер для серйозного навчання вебдизайну та IT-проєктів.
+        </div>
+      </article>
+
+      <!-- 7. СПИСОК -->
+      <article class="post-card" data-category="list">
+        <div class="post-meta">
+          <span class="badge">Список</span>
+          <span>30 листопада 2026</span>
+        </div>
+        <h2>ТОП-5 безкоштовних сайтів для дизайнера-початківця</h2>
+        <p>Збережіть цю добірку корисних ресурсів, які рятують, коли потрібно швидко знайти гарні кольори, іконки або якісні зображення без порушення авторських прав:</p>
+        <ol>
+          <li><strong>Coolors.co</strong> — миттєвий генератор гармонійних колірних палітр (просто натискайте пробіл, доки не знайдете ідеальне поєднання).</li>
+          <li><strong>Google Fonts</strong> — величезна бібліотека безкоштовних шрифтів із зручним фільтром для кирилиці.</li>
+          <li><strong>Unsplash</strong> — фотосток із тисячами естетичних фотографій у високій якості для фонів і банерів.</li>
+          <li><strong>Flaticon / Lucide Icons</strong> — мінімалістичні векторні іконки для презентацій та вебсайтів.</li>
+          <li><strong>Remove.bg</strong> — сервіс на базі ШІ, який за 3 секунди акуратно вирізає фон на будь-якому зображенні.</li>
+        </ol>
+      </article>
+
+      <!-- Interactive Feedback / Comments -->
+      <section class="comments-section" id="feedback">
+        <h3>💬 Запитання та обговорення</h3>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 16px;">Маєте ідею для нового туторіалу з Figma або хочете поділитися улюбленим дизайн-сервісом? Напишіть у коментарях!</p>
+        
+        <form id="commentForm">
+          <div class="form-group">
+            <label for="userName">Ваше ім'я або нікнейм</label>
+            <input type="text" id="userName" placeholder="Наприклад: Олексій, 10-А" required />
+          </div>
+          <div class="form-group">
+            <label for="userText">Повідомлення</label>
+            <textarea id="userText" rows="3" placeholder="Ваш коментар або запитання автору..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Опублікувати коментар</button>
+        </form>
+
+        <div class="comment-list" id="commentList">
+          <div class="comment-item">
+            <div class="comment-header">
+              <strong>Марія (10 клас)</strong>
+              <span style="color: var(--muted);">Сьогодні</span>
+            </div>
+            <p style="font-size: 0.92rem;">Дуже крута добірка сайтів! Coolors.co реально економить купу часу при виборі кольорів для презентацій.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Author & Roadmap -->
+    <aside>
+      <div class="sidebar-card" id="about">
+        <div class="author-avatar">DN</div>
+        <h3>Про автора</h3>
+        <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 12px;">
+          Привіт! Я учениця 10 класу. Захоплююся графічним дизайном, візуальним оформленням проєктів у <strong>Canva</strong> та освоюю професійний інтерфейсний дизайн у <strong>Figma</strong>.
+        </p>
+        <p style="font-size: 0.93rem; color: var(--muted);">
+          Цей блог створено як практичний IT-проєкт, щоб ділитися власними знахідками, порівнювати інструменти та доводити, що гарний дизайн доступний кожному.
+        </p>
+      </div>
+
+      <div class="sidebar-card" id="roadmap">
+        <h3>🗺 Дорожня карта (Roadmap)</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">План розвитку блогу та моїх досліджень:</p>
+        <ul class="roadmap-list">
+          <li class="roadmap-done">Запуск базової версії сайту DesignNote</li>
+          <li class="roadmap-done">Публікація 7 стартових рубрик та оглядів</li>
+          <li>Запис міні-гайду з анімації прототипів у Figma</li>
+          <li>Тестування нейромереж для генерації іконок та логотипів</li>
+          <li>Створення сторінки-портфоліо з власними постерами</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>⚖️ Авторське право</h3>
+        <p style="font-size: 0.86rem; color: var(--muted);">
+          Усі текстові матеріали та приклади коду створені автором блогу спеціально для навчального проєкту. Для вбудованих відеоматеріалів зазначено першоджерело.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2026 DesignNote — Практичний проєкт з інформатики (10 клас). Розміщено на GitHub Pages.</p>
+  </footer>
+
+  <script>
+    // Фільтрація дописів за рубриками
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const posts = document.querySelectorAll('.post-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        posts.forEach(post => {
+          if (filter === 'all' || post.getAttribute('data-category') === filter) {
+            post.style.display = 'block';
+          } else {
+            post.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Інтерактивне додавання коментарів
+    const commentForm = document.getElementById('commentForm');
+    const commentList = document.getElementById('commentList');
+
+    commentForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const text = document.getElementById('userText').value.trim();
+
+      if (!name || !text) return;
+
+      const item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = `
+        <div class="comment-header">
+          <strong>${escapeHTML(name)}</strong>
+          <span style="color: var(--muted);">Щойно</span>
+        </div>
+        <p style="font-size: 0.92rem;">${escapeHTML(text)}</p>
+      `;
+
+      commentList.prepend(item);
+      commentForm.reset();
+    });
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        "'": ''',
+        '"': '"'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
